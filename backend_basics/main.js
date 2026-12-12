@@ -44,10 +44,61 @@ async function mainWithPlusOne(){
     console.log("user with admin role",roleAdmin)
 }
 
-await mainWithPlusOne()
+// await mainWithPlusOne()
 
 async function  findById(){
     const users=await userModel.find();
     console.log("User id:",users.map(user=>user._id));
 }
-await findById();
+// await findById();
+
+
+//Mongoose operator
+//find role not equal to developer
+async function findByRole(){
+    const users=await userModel.find({role:{$ne:"developer"}})
+    console.log("user with developer role info:",users)
+}
+
+// await findByRole();
+
+//find user with permission read or execute
+async function findByPermission(){
+    const users=await userModel.find({permission:{$in:["read"]}})
+    console.log("user with permission either read or execute",users);
+}
+
+//await findByPermission();
+
+
+
+//updateOne,updateMany,deleteOne,deleteMany
+
+//UpdateOne operator 
+async function updateUser(){
+    const user=await userModel.updateMany({name:"Prabesh Panthi"},
+        {$set:{email:"prabeshpanthi24@gmail.com"}}
+    )
+    console.log("updated email",user);
+}
+
+// await updateUser();
+
+
+//delete a field using unset(only one which is present)
+async function deleteField(){
+    const user=await userModel.updateOne({name:"Aarav Sharma"},
+        {$unset:{email:"  "}}  )
+        console.log(user)
+}
+
+// await deleteField()
+
+
+//delete entire user(every user in document which field match)
+async function deleteUser(){
+    const user=await userModel.deleteMany({ email: "sita.gurung@example.com"})
+    console.log(user)
+}
+
+await deleteUser();
