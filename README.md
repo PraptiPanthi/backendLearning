@@ -142,18 +142,6 @@ console.log(result);
 - Updating and deleting documents safely, and reading `matchedCount`, `modifiedCount`, and `deletedCount`
 - Filtering and summarizing data with the aggregation pipeline (`$match`, `$group`)
 
-## Learning Roadmap
-
-- [x] Connecting to MongoDB with Mongoose
-- [x] CRUD operations
-- [x] REST API with Express
-- [x] MVC architecture
-- [x] Query and update operators
-- [x] Aggregation: `$match`, `$group`
-- [ ] Aggregation: `$sort`, `$project`, `$limit`, `$lookup`, `$unwind`
-- [ ] Schema validation and indexes
-- [ ] Authentication (JWT)
-
 ## Security Note
 
 Never commit your `.env` file. Keep it listed in `.gitignore` so your database credentials stay private.
